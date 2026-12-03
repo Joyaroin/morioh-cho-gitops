@@ -1,0 +1,11 @@
+# The public edge: the Gateway, cert-manager's ClusterIssuers, and the Cloudflare API token they
+# use for DNS-01 challenges. cloudflare-api-token.enc.yaml is SOPS-encrypted (ADR 0004) and
+# decrypted by Argo CD through KSOPS. Every file in this folder must be listed here: Argo CD only
+# applies what kustomize builds.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - cluster-issuers.yaml
+  - gateway.yaml
+generators:
+  - secret-generator.yaml
