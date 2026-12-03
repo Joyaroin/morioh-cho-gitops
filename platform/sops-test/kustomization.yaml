@@ -1,6 +1,0 @@
-# Throwaway: proves Argo CD can decrypt a SOPS Secret through KSOPS before any real secret moves
-# (ADR 0004, phase 1). Delete this folder and apps/sops-test.yaml once it has synced.
-apiVersion: kustomize.config.k8s.io/v1beta1
-kind: Kustomization
-generators:
-  - secret-generator.yaml
