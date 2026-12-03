@@ -1,35 +1,6 @@
-# mediasafe-prod: the namespace, the identity it reads Vault as, and the store that uses it.
-#
-# The SecretStore logs in to Vault's Kubernetes auth as role eso-mediasafe-prod (infra/vault),
-# with a token for service account vault-reader minted for the audience "vault". That role's
-# policy reads kv/mediasafe/prod/* and nothing else.
+# mediasafe-prod: the namespace. Its Secrets come from SOPS (secrets/mediasafe/prod, ADR 0004),
+# so it no longer needs a Vault identity or SecretStore.
 apiVersion: v1
 kind: Namespace
 metadata:
   name: mediasafe-prod
----
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: vault-reader
-  namespace: mediasafe-prod
----
-apiVersion: external-secrets.io/v1
-kind: SecretStore
-metadata:
-  name: vault
-  namespace: mediasafe-prod
-spec:
-  provider:
-    vault:
-      server: http://vault.vault.svc:8200
-      path: kv
-      version: v2
-      auth:
-        kubernetes:
-          mountPath: kubernetes
-          role: eso-mediasafe-prod
-          serviceAccountRef:
-            name: vault-reader
-            audiences:
-              - vault
