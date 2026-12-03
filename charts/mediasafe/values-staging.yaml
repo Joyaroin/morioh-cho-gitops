@@ -10,6 +10,3 @@ image:
 sweep:
   # Two hours before prod's, so a sweep that breaks on new code breaks here first.
   schedule: "0 7 * * *"
-# The Secrets come from SOPS (secrets/mediasafe/staging, ADR 0004), not from Vault.
-externalSecrets:
-  disabled: true
