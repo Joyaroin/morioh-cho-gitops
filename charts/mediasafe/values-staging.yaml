@@ -10,7 +10,6 @@ image:
 sweep:
   # Two hours before prod's, so a sweep that breaks on new code breaks here first.
   schedule: "0 7 * * *"
-# Moving to SOPS (ADR 0004): External Secrets stops owning the Secrets, so removing the
-# ExternalSecrets next leaves them in place.
+# The Secrets come from SOPS (secrets/mediasafe/staging, ADR 0004), not from Vault.
 externalSecrets:
-  creationPolicy: Orphan
+  disabled: true
