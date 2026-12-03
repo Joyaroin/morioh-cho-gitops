@@ -19,3 +19,7 @@ sweep:
   # Runs here since the cutover (ADR 0001, stage 9). Vercel Cron, which ran it before, is
   # disabled: two sweeps would refresh the same titles twice.
   suspend: false
+# Moving to SOPS (ADR 0004): External Secrets stops owning the Secrets, so removing the
+# ExternalSecrets next leaves them in place.
+externalSecrets:
+  creationPolicy: Orphan
