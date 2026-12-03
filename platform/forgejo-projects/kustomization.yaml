@@ -1,0 +1,11 @@
+# Argo CD's ApplicationSet for the Forgejo projects org, its AppProject, and the read-only
+# credential Argo CD uses for those repos. repo-creds.enc.yaml is SOPS-encrypted (ADR 0004) and
+# decrypted by Argo CD through KSOPS. Every file in this folder must be listed here: Argo CD only
+# applies what kustomize builds.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - applicationset.yaml
+  - project.yaml
+generators:
+  - secret-generator.yaml
