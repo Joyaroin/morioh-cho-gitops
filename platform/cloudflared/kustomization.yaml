@@ -1,0 +1,10 @@
+# The Cloudflare Tunnel connector and its token. tunnel-token.enc.yaml is SOPS-encrypted (ADR 0004)
+# and decrypted by Argo CD through KSOPS. Which hostname goes where is the tunnel's configuration
+# in Cloudflare (MediaSafe's infra/terraform), not here. Every file in this folder must be listed
+# here: Argo CD only applies what kustomize builds.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+generators:
+  - secret-generator.yaml

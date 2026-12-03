@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: tunnel-token
+    namespace: cloudflared
+type: Opaque
+stringData:
+    token: ENC[AES256_GCM,data:lwIX6lzP1tQj+/AWZw3ZSlhe3LJSgeMeDZPloltS6ccFBOlGqYY8PhVyRSo6RPatuYwdPfPwYzTD2ljOiJHPbAMPIhh4ASsTHebNTV/NPy45VWxaBLM3v1N9pIg/JlmN3JQf56WubT68WVWixKfbS1fe620nLDwQ42f1XHhRSBKw/mu6rcKKHWVQTH1JoPA0Zz8InUWiR4JZLxZnFtMgfhiWwaemoQnOBChQQh/zIO1o5D8TLoVZlXHLhkw8ThAFwHQ1TLfdOE+hezpxU/nnhjfNoCh5CAL2VgSiaNyxGjcyYPBJsvMM06eBON/K2TkQ,iv:orF0EhqzAESLzRBysupS63ZgINTP9gk1eTi/zKjVsn8=,tag:Nc24+lD3krmH4PCmYYmYUw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB1NWpBdnVYZ2dmeXp4a1g4
+            NFJ1alY2Tm94Umc4MUU5M3NnV0FoT0I0Vml3CnNqSWtoY2w5d0dzQXkzanRjN0ha
+            UUhlWmZSRGN4TUtJT0lUTTlpcDMvZ3cKLS0tIHNoaHNuQVM0VEZPdmsvTG84WCtt
+            ZzdVKzJmOFQzcVNuaG5USE45bmMvYzgKzfhFI4SCjubK9nr9BPbdV4TzcRmO7KOU
+            hIbFgyubvhZAaEbNXTwgOMEKKaEqTehLj2Vi1cDiUsbpV49/SIlg6g==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1acepd0x9kxww9c3aws9hf7exc8rv6w5h678tlkw7dpjjj7ptkykq7ah485
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-03T19:28:18Z"
+    mac: ENC[AES256_GCM,data:Z9Mw08KIpAXnlEZeM4Hpq7N+aT+TE3p7q/lTUaRUgjjqrAD4eto0LEbNW+tDf6hf1rUs1qQ3PrgOgZznvvJJZSoM/bCzBTFrE3GXL8u4d6eGb9gU6LfMcyAtKgv0OdRB+zV0/HG7w/eUdNCp0zKZfYGq89lvx9lw8oQypUs5En4=,iv:XW+FP6M/13AtD/0bz5LLBAsrC0MeKey7zkwoLYg7iCw=,tag:+THih7uTWpLJ9HiO4R958g==,type:str]
+    version: 3.13.3
