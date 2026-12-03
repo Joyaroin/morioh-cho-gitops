@@ -1,6 +1,6 @@
-# The app on mediasafe.space: charts/mediasafe with values-prod.yaml, into the namespace
-# platform/app-namespaces created with its SecretStore. promote.yml in the app repo deploys by
-# committing staging's image.tag to that values file.
+# The app on mediasafe.space: charts/mediasafe with values-prod.yaml, plus its SOPS-encrypted
+# Secrets from secrets/mediasafe/prod, into the namespace platform/app-namespaces creates.
+# promote.yml in the app repo deploys by committing staging's image.tag to that values file.
 #
 # Same Neon database as Vercel until the cutover: no merges to MediaSafe's main while both run,
 # or two deploy paths would migrate it (ADR 0001, stage 8).

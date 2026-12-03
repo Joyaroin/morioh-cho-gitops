@@ -1,9 +1,9 @@
-# Argo CD on the internet: the Google sign-in client synced from Vault, and the route from the
-# Gateway. Kept out of apps/argocd.yaml so that bootstrap/install (which renders only the chart)
-# stays independent of Vault, and so a sealed Vault degrades this app, not Argo CD itself.
+# Argo CD on the internet: the Google sign-in client (SOPS-encrypted, decrypted through KSOPS)
+# and the route from the Gateway. Kept out of apps/argocd.yaml so that bootstrap/install renders
+# only the chart, and so a broken secret degrades this app, not Argo CD itself.
 #
-# Until Vault is unsealed on a fresh cluster the Secret is missing and Google sign-in fails;
-# kubectl port-forward and the CLI's --core mode still work.
+# If the Secret is missing (say the age key is), Google sign-in fails; kubectl port-forward and
+# the CLI's --core mode still work.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

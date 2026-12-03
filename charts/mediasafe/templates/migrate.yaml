@@ -2,7 +2,7 @@
 # the runner the Dockerfile bundles next to drizzle/.
 #
 # A Sync hook at wave 0, not a PreSync hook: PreSync runs before every wave, so it would run
-# before the wave -1 ExternalSecret has made DATABASE_URL exist. As a Sync hook it runs after
+# before the wave -1 Secret with DATABASE_URL exists. As a Sync hook it runs after
 # wave -1 is Healthy and before the Deployment (wave 1) changes. A failed migration fails the
 # sync, and the running pods keep the old image.
 #

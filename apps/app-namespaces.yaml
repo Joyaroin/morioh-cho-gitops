@@ -1,9 +1,8 @@
-# The two app namespaces and their Vault access: for each environment, the namespace, the
-# `vault-reader` service account, and the SecretStore that logs in to Vault as that
-# environment's role. The app itself (stage 6) only adds ExternalSecrets that name the store.
+# The two app namespaces, mediasafe-staging and mediasafe-prod. Their Secrets come from SOPS
+# (secrets/mediasafe/<env>, ADR 0004), as a second source of each app.
 #
-# Wave -1: after External Secrets (-2), whose CRDs the SecretStores need. No resources
-# finalizer: deleting this Application must never delete the namespaces with the apps in them.
+# Wave -1, so the namespaces exist before the apps. No resources finalizer: deleting this
+# Application must never delete the namespaces with the apps in them.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

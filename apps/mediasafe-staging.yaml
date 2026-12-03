@@ -1,6 +1,6 @@
-# The app on staging.mediasafe.space: charts/mediasafe with values-staging.yaml, into the
-# namespace platform/app-namespaces created with its SecretStore. CI deploys by committing a
-# new image.tag to that values file.
+# The app on staging.mediasafe.space: charts/mediasafe with values-staging.yaml, plus its
+# SOPS-encrypted Secrets from secrets/mediasafe/staging, into the namespace
+# platform/app-namespaces creates. CI deploys by committing a new image.tag to that values file.
 #
 # No resources finalizer, like every app here: deleting this file must not delete the namespace's
 # Secrets out from under a redeploy.

@@ -1,7 +1,7 @@
 # Let's Encrypt, proving each hostname with a DNS-01 challenge: cert-manager writes a TXT record
 # through Cloudflare's API. HTTP-01 is not possible here — the cluster has no public port 80.
-# The API token (Zone → DNS → Edit on mediasafe.space only) comes from Vault through
-# cloudflare-api-token.yaml.
+# The API token (Zone → DNS → Edit on mediasafe.space only) is SOPS-encrypted in
+# cloudflare-api-token.enc.yaml.
 #
 # Staging is kept for trying changes to the edge: its certificates aren't browser-trusted, but
 # its rate limits are generous, so a misconfiguration costs nothing. Point the Gateway's

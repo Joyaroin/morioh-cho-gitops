@@ -1,7 +1,7 @@
 # Chart reference: https://github.com/tailscale/tailscale/tree/v1.104.4/cmd/k8s-operator/deploy/chart
 
-# No oauth block: the operator reads Secret operator-oauth, which External Secrets writes from
-# Vault (secrets/oauth.yaml). Keeping the values out of here keeps them out of git.
+# No oauth block: the operator reads Secret operator-oauth, SOPS-encrypted in
+# secrets/oauth.enc.yaml. Keeping the values out of here keeps them out of the chart's values.
 
 operatorConfig:
   # The operator's own device in the admin console.

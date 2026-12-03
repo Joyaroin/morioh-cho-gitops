@@ -1,4 +1,4 @@
-# Argo CD on a 4 GB node shared with Vault and two app environments: only the parts used.
+# Argo CD on a small node shared with two app environments: only the parts used.
 # Chart reference: https://github.com/argoproj/argo-helm/tree/argo-cd-10.9.6/charts/argo-cd
 
 global:
@@ -32,9 +32,8 @@ configs:
     # (.sops.yaml at the repo root, ADR 0004 in MediaSafe).
     kustomize.buildOptions: --enable-alpha-plugins --enable-exec
 
-    # Google sign-in. The client is "MediaSafe admin", the same one Vault's admin login uses.
-    # Its id and secret come from Secret argocd-google-oidc, which External Secrets syncs from
-    # Vault's kv/infra/argocd/google-oidc (platform/argocd-public/). Argo CD resolves
+    # Google sign-in. The client is "MediaSafe admin". Its id and secret come from Secret
+    # argocd-google-oidc, SOPS-encrypted in platform/argocd-public/google-oidc.enc.yaml. Argo CD resolves
     # $<secret>:<key> only in Secrets labelled app.kubernetes.io/part-of: argocd.
     # The callback, https://argocd.mediasafe.space/auth/callback, is registered on the client.
     oidc.config: |

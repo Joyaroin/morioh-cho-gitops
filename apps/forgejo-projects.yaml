@@ -1,7 +1,7 @@
 # Deploys every project in the Forgejo organisation `projects` that has a chart at
 # deploy/chart: the ApplicationSet, the AppProject that limits it, and its Forgejo login.
 #
-# Kept out of apps/argocd.yaml for the same reason as argocd-public: a sealed Vault degrades
+# Kept out of apps/argocd.yaml for the same reason as argocd-public: a broken secret degrades
 # this app, not Argo CD itself.
 apiVersion: argoproj.io/v1alpha1
 kind: Application

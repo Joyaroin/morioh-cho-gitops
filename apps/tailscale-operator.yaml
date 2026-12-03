@@ -3,8 +3,8 @@
 # the tailnet as its own device, named after the Ingress's tls host, with an HTTPS certificate
 # for <name>.tailf69bc5.ts.net. Only tailnet devices can reach it.
 #
-# It creates those devices with an OAuth client from the Tailscale admin console, which comes
-# from Vault (platform/tailscale-operator/).
+# It creates those devices with an OAuth client from the Tailscale admin console, kept
+# SOPS-encrypted in platform/tailscale-operator/secrets/.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -23,7 +23,7 @@ spec:
     - repoURL: https://github.com/Joyaroin/morioh-cho-gitops.git
       targetRevision: main
       ref: values
-    # The OAuth client, from Vault.
+    # The OAuth client, SOPS-encrypted and decrypted through KSOPS.
     - repoURL: https://github.com/Joyaroin/morioh-cho-gitops.git
       targetRevision: main
       path: platform/tailscale-operator/secrets

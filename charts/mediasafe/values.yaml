@@ -1,8 +1,7 @@
 # Defaults for every environment. values-<env>.yaml sets what differs; image.tag is set there
 # by CI, one commit per image.
 
-# Names the Vault paths (kv/mediasafe/<environment>/app and /ghcr), the namespace's
-# SecretStore role, and SENTRY_ENVIRONMENT.
+# staging or prod: becomes SENTRY_ENVIRONMENT.
 environment: ""
 
 # Served at https://<hostname>, through the Gateway listener of the same hostname.

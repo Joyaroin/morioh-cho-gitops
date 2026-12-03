@@ -1,5 +1,5 @@
 apiVersion: v2
 name: mediasafe
-description: MediaSafe on k3s — the app, its Valkey, its migration Job and nightly sweep, and the Secrets from Vault.
+description: MediaSafe on k3s — the app, its Valkey, its migration Job and nightly sweep. Its Secrets come from secrets/mediasafe/<env> (SOPS).
 type: application
 version: 0.1.0

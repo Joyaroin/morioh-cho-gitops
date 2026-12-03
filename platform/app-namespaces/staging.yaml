@@ -1,5 +1,4 @@
-# mediasafe-staging: the namespace. Its Secrets come from SOPS (secrets/mediasafe/staging,
-# ADR 0004), so it no longer needs a Vault identity or SecretStore.
+# mediasafe-staging: the namespace. Its Secrets come from SOPS (secrets/mediasafe/staging, ADR 0004).
 apiVersion: v1
 kind: Namespace
 metadata:

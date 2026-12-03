@@ -11,7 +11,7 @@ replicas: 2
 # Prod runs on hermit (joseph, the GEEKOM), the only node since jonathan was returned. Staging and
 # side projects share it; what keeps them from taking prod's memory is their memory limits (the
 # chart's `resources`, and Valkey's in templates/valkey.yaml), not a separate machine. If joseph is
-# down, so is the site, as are the control plane and Vault.
+# down, so is the site, as is the control plane.
 nodeSelector:
   kubernetes.io/hostname: hermit
 sweep:

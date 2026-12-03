@@ -9,7 +9,6 @@
 # "Internet" is every address except private, shared and link-local ranges: that keeps the
 # cluster (pods 10.42/16, services 10.43/16) and Linode's metadata service (169.254.169.254) out
 # of reach. Policies can't name hostnames, so port 443 to the internet is as narrow as it gets.
-# Nothing here may reach Vault: External Secrets reads it from its own namespace.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

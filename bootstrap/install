@@ -3,6 +3,7 @@
 # after the first apply of infra/terraform, and again after any rebuild of the VM.
 #
 #   export KUBECONFIG=~/.kube/homelab.yaml
+#   export BW_SESSION="$(bw unlock --raw)"
 #   bootstrap/install
 #
 # It keeps no state, so it behaves the same on every new cluster. It renders the exact chart
@@ -20,6 +21,11 @@ context="$(kubectl config current-context)"
 kubectl get node hermit >/dev/null \
   || { echo "kubectl ($context) does not reach the home-lab node (hermit). export KUBECONFIG=~/.kube/homelab.yaml" >&2; exit 1; }
 
+# The age key that decrypts every *.enc.yaml Secret (ADR 0004) lives in Bitwarden only.
+: "${BW_SESSION:?Unlock Bitwarden first: export BW_SESSION=\"\$(bw unlock --raw)\"}"
+bw unlock --check --session "$BW_SESSION" >/dev/null 2>&1 \
+  || { echo "BW_SESSION is stale. Unlock again: export BW_SESSION=\"\$(bw unlock --raw)\"" >&2; exit 1; }
+
 # The chart version is read from apps/argocd.yaml rather than repeated here, so the two can't
 # drift: a mismatch would make Argo CD's first self-sync an unplanned upgrade or downgrade.
 chart_version="$(awk '/chart: argo-cd/ { found = 1 } found && /targetRevision:/ { print $2; exit }' apps/argocd.yaml)"
@@ -27,6 +33,13 @@ chart_version="$(awk '/chart: argo-cd/ { found = 1 } found && /targetRevision:/ 
 echo "Installing argo-cd chart $chart_version on $context"
 
 kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
+
+# Before Argo CD starts, so its first sync can decrypt. Server-side apply keeps the key out of a
+# last-applied annotation; the key travels on stdin only.
+bw get notes homelab/sops-age-key --session "$BW_SESSION" \
+  | kubectl -n argocd create secret generic sops-age --from-file=keys.txt=/dev/stdin \
+      --dry-run=client -o yaml \
+  | kubectl apply --server-side -f -
 
 # Server-side: Argo CD's CRDs exceed the annotation size client-side apply needs. No Helm
 # release is recorded — Argo CD renders the chart itself from here on, so a release secret

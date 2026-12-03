@@ -1,5 +1,5 @@
 # What a Forgejo project may touch. Agents merge these repos, so a chart here can only reach
-# its own proj-* namespaces: nothing in MediaSafe, Vault or Argo CD, and of the cluster-wide
+# its own proj-* namespaces: nothing in MediaSafe or Argo CD, and of the cluster-wide
 # kinds only the Namespace that CreateNamespace makes.
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject

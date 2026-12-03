@@ -1,7 +1,7 @@
 # The Cloudflare Tunnel: the cluster's only way in from the internet. cloudflared dials out to
 # Cloudflare, so the home network opens no ports. Which hostname goes where is the tunnel's
 # configuration in Cloudflare, managed by MediaSafe's infra/terraform; this app only runs the
-# connector, with the tunnel's token from Vault.
+# connector, with the tunnel's token (SOPS-encrypted, platform/cloudflared/).
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
