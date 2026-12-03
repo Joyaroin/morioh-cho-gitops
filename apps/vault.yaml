@@ -11,6 +11,9 @@ kind: Application
 metadata:
   name: vault
   namespace: argocd
+  # Retiring it (ADR 0004): deleting this Application now deletes what it created too.
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
   annotations:
     # Before wave -1, whose SecretStores and cert-manager's Cloudflare token read from Vault:
     # left in wave 0, a fresh cluster waits for those to be healthy before installing Vault.
