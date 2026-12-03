@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: sops-test
+    namespace: default
+stringData:
+    hello: ENC[AES256_GCM,data:uv0NzaM=,iv:APcexxfB7+G/dvDVuRpZYe9j1YtjbVEB0SOLAz4eeM8=,tag:56+qB1IeCdx8bLTDTlPtVA==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBjcDh0VVdYT0FuYVdhUUFs
+            aVlTWm9kNlE2amtUSmQzajgwV0NUNEZKSUNFCjNhck9Jb2pVUWtFR0VBTFBqSTgz
+            MFlYOC94YWVmWG55R0JybldkY2lJUnMKLS0tIENEVWFJZ1VzYitqZlV1T2loMnFU
+            Q0thSjgwQ3pIYzgvbDlQUXI0SENrSE0K5q10zOOcOEUmPkbQf/ARuKbnmcXtM6Iy
+            Wp5VK8+BgiHkYntIkbGZ0RHz6sxNUO6Ew+C0EsSWwiB1v/7E5aWp2Q==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1acepd0x9kxww9c3aws9hf7exc8rv6w5h678tlkw7dpjjj7ptkykq7ah485
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-03T17:11:42Z"
+    mac: ENC[AES256_GCM,data:YkoeQybeUGW2rDWJqGpz2gajjn2PhiVSJRrKJxYw6V5tCunDnw/lfrPKANeokhgPKvO22Of5ocoVv5SirZkk1bhll/EVfTUizYj1bCLQH7u0X/QTkjm4rBK471DwF1mxXERcLIlypWfvonr1Y6oMw3scE68gRqzV83QeRgEhOaM=,iv:ade55gNlkmJuEn+jtqWn7il71RYTX0ghJVDWfubL6yU=,tag:6sieQzej3iGCnzP70ywUkA==,type:str]
+    version: 3.13.3

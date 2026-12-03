@@ -28,6 +28,10 @@ configs:
     # oidc.config here or use the CLI's --core mode, which talks to Kubernetes directly.
     admin.enabled: false
 
+    # Lets kustomize run KSOPS, which decrypts the SOPS-encrypted *.enc.yaml Secrets at sync
+    # (.sops.yaml at the repo root, ADR 0004 in MediaSafe).
+    kustomize.buildOptions: --enable-alpha-plugins --enable-exec
+
     # Google sign-in. The client is "MediaSafe admin", the same one Vault's admin login uses.
     # Its id and secret come from Secret argocd-google-oidc, which External Secrets syncs from
     # Vault's kv/infra/argocd/google-oidc (platform/argocd-public/). Argo CD resolves
@@ -65,3 +69,37 @@ configs:
     policy.csv: |
       g, adhamseddik546@gmail.com, role:admin
     scopes: "[email]"
+
+# KSOPS: an init container installs ksops and a matching kustomize into the repo-server, and the
+# age key comes from Secret argocd/sops-age, created once from Bitwarden (homelab/sops-age-key) by
+# bootstrap/install. The Secret is optional so that, if it is missing, only the apps with
+# encrypted Secrets fail to render; everything else keeps syncing.
+# Setup from https://github.com/viaduct-ai/kustomize-sops#argo-cd-helm-chart-with-custom-tooling
+repoServer:
+  volumes:
+    - name: custom-tools
+      emptyDir: {}
+    - name: sops-age
+      secret:
+        secretName: sops-age
+        optional: true
+  initContainers:
+    - name: install-ksops
+      image: viaductoss/ksops:v4.5.1@sha256:4def9fdd4e2f850265740ebe9592c5455d19b76891e88e602df8b52d74b95334
+      command: ["/usr/local/bin/ksops", "install", "--with-kustomize", "/custom-tools"]
+      volumeMounts:
+        - mountPath: /custom-tools
+          name: custom-tools
+  volumeMounts:
+    - mountPath: /usr/local/bin/kustomize
+      name: custom-tools
+      subPath: kustomize
+    - mountPath: /usr/local/bin/ksops
+      name: custom-tools
+      subPath: ksops
+    - mountPath: /sops-age
+      name: sops-age
+      readOnly: true
+  env:
+    - name: SOPS_AGE_KEY_FILE
+      value: /sops-age/keys.txt
