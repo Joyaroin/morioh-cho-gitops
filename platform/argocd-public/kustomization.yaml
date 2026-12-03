@@ -1,0 +1,11 @@
+# Argo CD's public face: the HTTPRoute for argocd.mediasafe.space, and the Google OAuth client its
+# sign-in uses. google-oidc.enc.yaml is SOPS-encrypted (ADR 0004) and decrypted by Argo CD through
+# KSOPS; the Secret keeps the app.kubernetes.io/part-of: argocd label, without which Argo CD won't
+# resolve $argocd-google-oidc:clientID in oidc.config. Every file in this folder must be listed
+# here: Argo CD only applies what kustomize builds.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - httproute.yaml
+generators:
+  - secret-generator.yaml

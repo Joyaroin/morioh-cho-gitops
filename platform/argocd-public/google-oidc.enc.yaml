@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: argocd-google-oidc
+    namespace: argocd
+    labels:
+        app.kubernetes.io/part-of: argocd
+type: Opaque
+stringData:
+    clientID: ENC[AES256_GCM,data:/Dnwul2KWYvXE78d043yJ7Znf2K2VqS/bZfHKWC5h4jXuDXFjLt6uSqUXsoSs1KWIv4QiwZYzDb33ys4cRPlC6gJ900YTPEz,iv:l1WE/uBHc2vBRnk66ZppQRcl7dcwc2BT1hQxDXJxG6A=,tag:+kE5Ojg9xXFjM3kz9j4Qcg==,type:str]
+    clientSecret: ENC[AES256_GCM,data:D8HTyeYp/+WETKHEVhHzfOqjIIcYidfkRuk/czAssrNe5NE=,iv:E+rx5wsReKcX2pBID5k0lHZGsxtlrCgcJ4PoOe3jPHg=,tag:ATAhmgf72mukVDykjvUdmg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBZaWFlZVIwaE5CWXQ0cWV1
+            WEZldWh0dUlTVnVVSWhQa0pMa0d4ZmJPdGpvCmk4UVlaVVJLRE40NTNoYVFEcHFO
+            OVJGeldSR3grMmwyaDRscWoxSTVvZ3cKLS0tIDRuNm40OWYramxYWVVHWkxhV3BN
+            UzlmUkFJVERsaEtEeGZqcGhnWjkzdG8K86lUbMT/f8mBjDnKZV1qisUzMOa+ItO6
+            WWNJSEwNX/UuUBqsgqJj9j8sNflBRWjN5WeY7ZZWu/AF8qnUyFEjtQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1acepd0x9kxww9c3aws9hf7exc8rv6w5h678tlkw7dpjjj7ptkykq7ah485
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-03T19:27:30Z"
+    mac: ENC[AES256_GCM,data:u41jjfhooAF55/BlH3VIcamXJmc9NbMtPQNj4kvRuJYxzEwFxPUbg4QL0oR3VEOVH+co8zLOHFwlNqynjyPAksNLE3XsFqqmsv1sCzq369P5fRgxLJIhnGw+wcOqpuFFzE4fWptA06NTZR6pZDDTdlrhqhgul92PZNvqhZS2yq0=,iv:wlT3UHcb6hx5vfPZIRZLxqV1RJKwEw1PYsuLk1elMN4=,tag:ISswON5Q/yXZhVHTHHvyKA==,type:str]
+    version: 3.13.3
