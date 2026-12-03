@@ -13,6 +13,8 @@ spec:
     name: vault
   target:
     name: forgejo-repo-creds
+    # Moving to SOPS (ADR 0004): don't own the Secret, so deleting this ExternalSecret leaves it.
+    creationPolicy: Orphan
     template:
       metadata:
         labels:

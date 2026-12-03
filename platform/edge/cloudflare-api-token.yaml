@@ -41,6 +41,8 @@ spec:
     name: vault
   target:
     name: cloudflare-api-token
+    # Moving to SOPS (ADR 0004): don't own the Secret, so deleting this ExternalSecret leaves it.
+    creationPolicy: Orphan
   data:
     - secretKey: apiToken
       remoteRef:

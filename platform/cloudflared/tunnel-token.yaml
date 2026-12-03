@@ -39,6 +39,8 @@ spec:
     name: vault
   target:
     name: tunnel-token
+    # Moving to SOPS (ADR 0004): don't own the Secret, so deleting this ExternalSecret leaves it.
+    creationPolicy: Orphan
   data:
     - secretKey: token
       remoteRef:
