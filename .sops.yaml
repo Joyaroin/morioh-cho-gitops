@@ -1,0 +1,8 @@
+# SOPS encrypts the values (data / stringData) of every *.enc.yaml Secret in this repo with the
+# cluster's age key. Names, labels and annotations stay readable, so Argo CD sync waves and
+# secret-type labels keep working. The private key is in Bitwarden (homelab/sops-age-key) and in
+# the cluster as argocd/sops-age; Argo CD decrypts through KSOPS (platform/argocd/values.yaml).
+creation_rules:
+  - path_regex: .*\.enc\.yaml$
+    encrypted_regex: ^(data|stringData)$
+    age: age1acepd0x9kxww9c3aws9hf7exc8rv6w5h678tlkw7dpjjj7ptkykq7ah485
