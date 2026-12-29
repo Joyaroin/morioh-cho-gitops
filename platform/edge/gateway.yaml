@@ -80,3 +80,20 @@ spec:
           selector:
             matchLabels:
               kubernetes.io/metadata.name: proj-lab-production
+
+    # D4C (resume-agent), public behind a passkey. The name must match publicRoute.listener in its
+    # deploy/values-production.yaml.
+    - name: https-d4c
+      hostname: d4c.mediasafe.space
+      port: 8443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: d4c-mediasafe-space-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: proj-resume-agent-production
