@@ -6,7 +6,7 @@ gatewayListener: https-staging
 nodeSelector:
   kubernetes.io/hostname: hermit
 image:
-  tag: 0d81f89602e3f2ed8467f6b1484252ccee1f2ed8
+  tag: a51b59e8a2def9f89912ea4d3be067927d5d9f00
 sweep:
   # Two hours before prod's, so a sweep that breaks on new code breaks here first.
   schedule: "0 7 * * *"
