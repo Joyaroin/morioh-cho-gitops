@@ -4,7 +4,7 @@ environment: prod
 hostname: mediasafe.space
 gatewayListener: https-apex
 image:
-  tag: 0f215c38459fc6b5b2245cf472b0a59a87ab22a9
+  tag: 31ccbddd23b0a6b43bed7e98629aa44d5a1f49df
 # Two, so a rolling deploy or one pod's crash leaves the site up. They share one Valkey, which
 # is what keeps a write on one replica from leaving the other's cache stale.
 replicas: 2
